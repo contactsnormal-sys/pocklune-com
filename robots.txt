@@ -1,2 +1,5 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /get.html
+
+Sitemap: https://contactsnormal-sys.github.io/pocklune-com/sitemap.xml

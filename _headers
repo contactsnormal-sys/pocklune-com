@@ -1,0 +1,27 @@
+/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+
+/blog/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+/fr/blog/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+/es/blog/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+/de/blog/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+/pt/blog/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+/blog/atom.xml
+  Content-Type: application/atom.xml; charset=utf-8
+/fr/blog/atom.xml
+  Content-Type: application/atom.xml; charset=utf-8
+/es/blog/atom.xml
+  Content-Type: application/atom.xml; charset=utf-8
+/de/blog/atom.xml
+  Content-Type: application/atom.xml; charset=utf-8
+/pt/blog/atom.xml
+  Content-Type: application/atom.xml; charset=utf-8
+/llms.txt
+  Content-Type: text/plain; charset=utf-8

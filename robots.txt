@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /get.html
+
+Sitemap: https://pocklune.com/sitemap.xml

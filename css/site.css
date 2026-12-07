@@ -360,3 +360,30 @@ html[data-theme=dark] .final .store{background:#fff;color:#0d1333}
 .langs .ibtn.lang{font-size:.72rem;padding:6px 8px;min-width:auto;font-weight:700}
 .langs .ibtn.lang.on{background:var(--ink);color:var(--bg)}
 @media(max-width:700px){.langs{order:3;width:100%;justify-content:flex-end;margin-top:4px}}
+/* ---- 3D WebGL hero ---- */
+.hero-phone .gl3d{position:absolute;inset:-12% -18%;width:136%;height:124%;z-index:2;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.hero-phone.gl-on .gl3d{opacity:1}
+.hero-phone.gl-on .phone{opacity:0;transition:opacity .6s ease}
+.hero-phone.gl-on::after{opacity:.6}
+@media(max-width:899px){.hero-phone .gl3d{inset:-6% -10%;width:120%;height:112%}}
+/* ---- son ---- */
+.ibtn.snd .w{display:none}.ibtn.snd[aria-pressed="true"] .w{display:inline}.ibtn.snd[aria-pressed="true"] .x{display:none}
+.ibtn.snd[aria-pressed="true"]{background:var(--amber);color:#10173f}
+.ibtn.snd[aria-pressed="false"]{animation:sndhint 2.6s ease-in-out 3s 2}
+@keyframes sndhint{0%,100%{transform:none}50%{transform:scale(1.12)}}
+/* ---- chiffres animés ---- */
+.facts{padding:34px 0 10px}
+.fgrid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;box-shadow:var(--shadow);text-align:center;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.fact:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.fact .num{display:block;font-size:clamp(2rem,5vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1;background:linear-gradient(120deg,var(--amber),#ff8a65);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.fact span{display:block;margin-top:8px;font-size:.9rem;opacity:.8}
+@media(max-width:700px){.fgrid4{grid-template-columns:repeat(2,1fr)}}
+/* ---- micro-interactions ---- */
+.btn,.store{transition:transform .18s ease,box-shadow .2s ease}
+.btn:active,.store:active{transform:scale(.96)}
+.card{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.card.tilt{will-change:transform}
+html.js .rv.up{transform:translateY(46px) scale(.98)}
+.blob{will-change:transform}
+@media(prefers-reduced-motion:reduce){.fact,.card,.btn,.store{transition:none}.ibtn.snd{animation:none}}

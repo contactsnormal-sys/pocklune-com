@@ -286,3 +286,59 @@
   sc.addEventListener('pointerleave', function(){ rx = 0; ry = 0; q(); });
   addEventListener('scroll', function(){ var r = sc.getBoundingClientRect(); s = Math.max(-1, Math.min(1, -r.top / 400)); q(); }, {passive:true});
 })();
+
+/* ---- vrai hero 3D (three.js) : chargé après le rendu, seulement si WebGL et sans reduced-motion ---- */
+(function(){
+  var sc = document.querySelector('[data-scene]'); if (!sc) return;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  try { var c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return; } catch (e) { return; }
+  var me = document.querySelector('script[src$="site.js"]'); if (!me) return;
+  var url = me.src.replace(/site\.js(\?.*)?$/, 'hero3d.js');
+  function go(){ import(url).then(function(m){ m.start(sc); }).catch(function(){}); }
+  function later(){ setTimeout(function(){ ('requestIdleCallback' in window) ? requestIdleCallback(go, {timeout: 3000}) : go(); }, 1800); }
+  if (document.readyState === 'complete') later(); else addEventListener('load', later, {once: true});
+})();
+
+/* ---- musique discrète : coupée par défaut, jamais lancée sans clic ---- */
+(function(){
+  document.querySelectorAll('[data-sound]').forEach(function(b){
+    var a = null, fade = 0;
+    b.addEventListener('click', function(){
+      if (!a) { a = new Audio(); var ogg = a.canPlayType('audio/ogg; codecs=opus'); a.src = ogg ? b.dataset.srcOgg : b.dataset.src; a.loop = true; a.preload = 'auto'; a.volume = 0; }
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.title = on ? b.dataset.tOn : b.dataset.tOff;
+      clearInterval(fade);
+      if (on) { a.play().catch(function(){ b.setAttribute('aria-pressed','false'); }); fade = setInterval(function(){ a.volume = Math.min(0.32, a.volume + 0.02); if (a.volume >= 0.32) clearInterval(fade); }, 60); }
+      else { fade = setInterval(function(){ a.volume = Math.max(0, a.volume - 0.04); if (a.volume <= 0) { clearInterval(fade); a.pause(); } }, 40); }
+    });
+  });
+})();
+
+/* ---- chiffres qui s'animent + micro-interactions ---- */
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var nums = document.querySelectorAll('.num[data-to]');
+  if (nums.length && 'IntersectionObserver' in window && !reduce) {
+    var o = new IntersectionObserver(function(es){ es.forEach(function(e){
+      if (!e.isIntersecting) return; o.unobserve(e.target);
+      var el = e.target, to = +el.dataset.to, suf = el.dataset.suf || '', from = to === 0 ? 99 : 0, t0 = performance.now(), d = 1300;
+      (function step(n){ var k = Math.min(1, (n - t0) / d), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); el.textContent = v + suf; if (k < 1) requestAnimationFrame(step); })(t0);
+    }); }, {threshold: .6});
+    nums.forEach(function(n){ o.observe(n); });
+  }
+  if (reduce || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  // boutons magnétiques
+  document.querySelectorAll('.btn.pri, .store').forEach(function(b){
+    b.addEventListener('pointermove', function(e){ var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width/2) * .12).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height/2) * .18).toFixed(1) + 'px)'; });
+    b.addEventListener('pointerleave', function(){ b.style.transform = ''; });
+  });
+  // cartes inclinables
+  document.querySelectorAll('.card, .fact').forEach(function(c){
+    c.classList.add('tilt');
+    c.addEventListener('pointermove', function(e){ var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = 'perspective(800px) rotateY(' + (x * 8).toFixed(1) + 'deg) rotateX(' + (-y * 8).toFixed(1) + 'deg) translateY(-3px)'; });
+    c.addEventListener('pointerleave', function(){ c.style.transform = ''; });
+  });
+  // parallaxe des halos du hero au défilement
+  var blobs = document.querySelectorAll('.hero .blob'); var raf = 0;
+  if (blobs.length) addEventListener('scroll', function(){ if (raf) return; raf = requestAnimationFrame(function(){ raf = 0; var y = scrollY; if (y > 900) return; blobs.forEach(function(b, i){ b.style.translate = '0 ' + (y * (i ? .25 : .15)).toFixed(0) + 'px'; }); }); }, {passive: true});
+})();

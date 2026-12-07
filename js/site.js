@@ -80,7 +80,7 @@
     setInterval(() => { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }, 3400);
   });
   const tilt = $('[data-tilt]');
-  if (tilt && platform === 'desktop' && !reduce) {
+  if (false && tilt && platform === 'desktop' && !reduce) {
     const host = tilt.parentElement;
     host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; tilt.style.transform = 'perspective(900px) rotateY(' + (x * 12).toFixed(1) + 'deg) rotateX(' + (-y * 8).toFixed(1) + 'deg)'; });
     host.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
@@ -257,4 +257,32 @@
 
   /* ---- smooth anchor offset ---- */
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', () => { if (nav) nav.classList.remove('open'); }));
+})();
+
+/* boucle vidéo : chargée et lancée seulement quand elle est visible ; pas de lecture auto si l'utilisateur réduit les animations */
+(function () {
+  var v = document.getElementById('loopvid'); if (!v) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) { v.controls = true; }
+  function load() { if (!v.src) { v.src = v.dataset.src; } }
+  if (!('IntersectionObserver' in window)) { if (!still) { load(); v.play().catch(function () {}); } return; }
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { load(); if (!still) v.play().catch(function () {}); } else if (v.src) { v.pause(); }
+    });
+  }, { threshold: 0.25 }).observe(v);
+})();
+
+/* 3D hero: pointer + scroll depth, desktop only, not under reduced motion */
+(function(){
+  var sc = document.querySelector('[data-scene]');
+  if (!sc || matchMedia('(max-width:899px)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var tilt = sc.querySelector('[data-tilt]'); if (tilt) tilt.style.transition = '';
+  var raf = 0, rx = 0, ry = 0, s = 0, vis = true;
+  new IntersectionObserver(function(e){ vis = e[0].isIntersecting; }).observe(sc);
+  function apply(){ raf = 0; sc.style.setProperty('--rx', rx.toFixed(2) + 'deg'); sc.style.setProperty('--ry', ry.toFixed(2) + 'deg'); sc.style.setProperty('--sc', s.toFixed(3)); }
+  function q(){ if (!raf && vis) raf = requestAnimationFrame(apply); }
+  sc.addEventListener('pointermove', function(e){ var r = sc.getBoundingClientRect(); ry = ((e.clientX - r.left) / r.width - .5) * 22; rx = -((e.clientY - r.top) / r.height - .5) * 12; q(); }, {passive:true});
+  sc.addEventListener('pointerleave', function(){ rx = 0; ry = 0; q(); });
+  addEventListener('scroll', function(){ var r = sc.getBoundingClientRect(); s = Math.max(-1, Math.min(1, -r.top / 400)); q(); }, {passive:true});
 })();

@@ -323,3 +323,34 @@ html[data-theme=dark] .final .store{background:#fff;color:#0d1333}
 .panel table{min-width:0;width:100%;font-size:.88rem}.panel th,.panel td{padding:12px 8px}
 @media(max-width:520px){.panel table{font-size:.8rem}.panel th,.panel td{padding:10px 5px}}
 @media(max-width:520px){.btn{white-space:normal;text-align:center;padding:12px 18px;line-height:1.25}}
+
+/* boucle vidéo (vraies captures) */
+.vid-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.vid-phone{display:flex;justify-content:center}
+.vid-phone .phone{width:min(300px,72vw)}
+.vid-phone video{display:block;width:100%;height:auto;aspect-ratio:432/944;background:var(--bg2);object-fit:cover}
+.vsteps{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px}
+.vsteps li{display:flex;gap:12px;align-items:center;font-weight:650}
+.vsteps b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold,#ffc84a);color:#0e1330;display:grid;place-items:center;font-size:.9rem}
+@media(max-width:860px){.vid-grid{grid-template-columns:1fr;gap:28px}.vid-phone{order:-1}}
+
+/* 3D hero scene: CSS 3D only, no library. Side phones hidden on small screens. */
+.hero-phone[data-scene]{perspective:1200px;transform-style:preserve-3d}
+.hero-phone .phone.side{display:none}
+.hero-phone .phone.lg{transform-style:preserve-3d;will-change:transform}
+@media(min-width:900px){
+ .hero-phone[data-scene]{--rx:0deg;--ry:0deg;--sc:0}
+ .hero-phone .phone.side{display:block;position:absolute;top:50%;width:min(180px,14vw);margin-top:calc(min(180px,14vw)*-1.1);opacity:.96;filter:saturate(.95);z-index:1;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+ .hero-phone .phone.sl{left:50%;margin-left:calc(min(180px,14vw)*-1.75);transform:translate3d(0,calc(var(--sc)*-26px),-140px) rotateY(calc(32deg + var(--ry)*.6)) rotateX(var(--rx))}
+ .hero-phone .phone.sr{left:50%;margin-left:calc(min(180px,14vw)*.75);transform:translate3d(0,calc(var(--sc)*26px),-140px) rotateY(calc(-32deg + var(--ry)*.6)) rotateX(var(--rx))}
+ .hero-phone .phone.lg{z-index:2;transform:translate3d(0,0,40px) rotateY(var(--ry)) rotateX(var(--rx));transition:transform .2s ease-out}
+ .hero-phone[data-scene]::after{content:"";position:absolute;left:12%;right:12%;bottom:-2%;height:46px;background:radial-gradient(closest-side,rgba(20,28,80,.35),transparent);filter:blur(6px);z-index:0;transform:translateZ(-200px)}
+ .hero-phone .chip{transform:translateZ(90px)}
+}
+@media(max-width:899px){.hero-phone .phone.lg{animation:float3d 9s ease-in-out infinite}}
+@keyframes float3d{0%,100%{transform:perspective(900px) rotateY(-7deg) rotateX(2deg)}50%{transform:perspective(900px) rotateY(7deg) rotateX(-2deg)}}
+@media(prefers-reduced-motion:reduce){.hero-phone .phone.lg{animation:none!important}.hero-phone .phone.side{transition:none}}
+
+.intents{list-style:none;margin:28px auto 0;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:980px}
+.intents a{display:inline-block;padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.92rem;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.intents a:hover{transform:translateY(-2px);box-shadow:var(--shadow)}

@@ -387,3 +387,6 @@ html[data-theme=dark] .final .store{background:#fff;color:#0d1333}
 html.js .rv.up{transform:translateY(46px) scale(.98)}
 .blob{will-change:transform}
 @media(prefers-reduced-motion:reduce){.fact,.card,.btn,.store{transition:none}.ibtn.snd{animation:none}}
+
+/* bandeau langue de l app (DE/PT) */
+.applang-note{background:#FFF4CC;color:#3A2E00;text-align:center;padding:10px 16px;font-weight:500;font-size:14px;line-height:1.4;position:relative;z-index:60}

@@ -24,6 +24,7 @@
   if (platform === 'ios' || platform === 'android') {
     const hote = platform === 'ios' ? 'apps.apple.com/app' : 'play.google.com/store/apps/details';
     $$('a[href*="' + hote + '"]').forEach((a) => {
+      if (a.getAttribute('href').includes('utm_medium%3Darticle')) return; /* lien d'article : sa campagne Play reste intacte */
       const ou = (a.dataset.analyticsPlacement || 'page').replace(/^site2_/, '').replace(/[^a-z0-9_-]/g, '').slice(0, 24) || 'page';
       a.href = '/get?c=site&a=' + ou;
     });

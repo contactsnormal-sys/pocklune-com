@@ -20,6 +20,15 @@
     if (lbl) a.querySelector('.t').textContent = lbl;
   });
 
+  /* ---- mobile : le clic vers le store passe par /get, compté sans cookie ni identifiant, qui redirige ---- */
+  if (platform === 'ios' || platform === 'android') {
+    const hote = platform === 'ios' ? 'apps.apple.com/app' : 'play.google.com/store/apps/details';
+    $$('a[href*="' + hote + '"]').forEach((a) => {
+      const ou = (a.dataset.analyticsPlacement || 'page').replace(/^site2_/, '').replace(/[^a-z0-9_-]/g, '').slice(0, 24) || 'page';
+      a.href = '/get?c=site&a=' + ou;
+    });
+  }
+
   /* ---- theme ---- */
   $$('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
     const t = root.dataset.theme === 'dark' ? 'light' : 'dark';

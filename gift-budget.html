@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Does this gift fit your holiday budget after shipping? | Pocklune</title>
+<meta name="description" content="Keep enough for the next gift. Try the example or change the amounts in US dollars.">
+<link rel="canonical" href="https://pocklune.app/gift-budget">
+<link rel="icon" href="/img/mark-96.png">
+<link rel="stylesheet" href="/css/envelope-tools.css">
+<script defer src="/js/gift-budget.js"></script>
+<script defer src="/js/envelope-amounts.js"></script>
+</head>
+<body>
+<header><img width="36" height="36" alt="" src="/img/mark-96.png">Pocklune<span>Gift calculator</span></header>
+<main>
+<h1>Does this gift fit your holiday budget after shipping?</h1>
+<p class="lead">Keep enough for the next gift. Try the example or change the amounts in US dollars.</p>
+
+<div class="grid" id="tool" hidden>
+<section class="panel" aria-label="Gift amounts in US dollars">
+<label class="row"><span>Gift budget</span><span class="money"><span aria-hidden="true">$</span><input id="budget" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="150.00" aria-describedby="error"></span></label>
+<label class="row"><span>Already spent</span><span class="money"><span aria-hidden="true">$</span><input id="spent" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="82.40" aria-describedby="error"></span></label>
+<label class="row"><span>Set aside for other gifts</span><span class="money"><span aria-hidden="true">$</span><input id="reserve" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="35.00" aria-describedby="error"></span></label>
+<hr>
+<label class="row"><span>Gift price including tax</span><span class="money"><span aria-hidden="true">$</span><input id="price" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="29.99" aria-describedby="error"></span></label>
+<label class="row"><span>Shipping and extra fees</span><span class="money"><span aria-hidden="true">$</span><input id="fees" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6.50" aria-describedby="error"></span></label>
+
+<p id="error" role="alert"></p>
+<div class="actions"><button id="check">Check this gift</button><button class="link" id="reset">Reset example</button></div>
+<p class="small">Your amounts stay on this page. Nothing is sent or saved.</p>
+</section>
+<section class="panel dark" aria-label="Your gift check">
+<p class="kicker">Your gift envelope</p>
+<p id="prompt">Choose “Check this gift” to see the updated total.</p>
+<div id="result" hidden>
+<h2 id="headline" tabindex="-1"></h2>
+<p id="cost"></p>
+<p id="alternative"></p>
+<button class="wide" id="pickup">Try free pickup</button>
+</div>
+<hr>
+<p>Check whether the store offers free pickup at the same price.</p>
+</section>
+</div>
+<noscript><div class="panel"><h2>Delivery or pickup?</h2><p>In this example you have $32.60 for this gift. Delivery puts you $3.89 over. If the store offers free pickup at the same price, you’d have $2.61 left and keep $35 for the other gifts.</p></div></noscript>
+<details><summary>See the example math</summary>
+<p>Gift budget − spending − money for other gifts = available for this gift.<br>$150.00 − $82.40 − $35.00 = <strong>$32.60</strong>.</p>
+<p>Delivery costs $29.99 including tax + $6.50 in fees = $36.49. That’s $3.89 over.</p>
+<p>With free pickup at the same price, $32.60 − $29.99 = $2.61 left.</p>
+</details>
+<section class="app"><h2>Already tracking gifts?</h2>
+<p>In <a href="https://play.google.com/store/apps/details?id=com.pocklune.app">Pocklune for Android</a>, open <strong>Movements</strong> and scroll to <strong>My budgets</strong>. Check the amount left on your Gifts card before setting aside money for the other gifts.</p>
+<p class="small">With no carryover, the card in this example shows $67.60 left. The $35 set aside is part of this calculation only.</p></section>
+</main>
+</body>
+</html>

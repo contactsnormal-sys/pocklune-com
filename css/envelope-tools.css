@@ -1,0 +1,55 @@
+@font-face{font-family:Inter;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#0d1333;--sun:#ffc84a;--muted:#525878;--border:#d9dbe4;--paper:#faf7f0}
+body{background:var(--paper);color:var(--ink);margin:0;font:1rem/1.55 Inter,system-ui,sans-serif}
+main,header{width:min(100% - 36px,1000px);margin:auto}
+header{display:flex;align-items:center;gap:10px;padding:22px 0;border-bottom:1px solid var(--border);font-weight:800;font-size:1.22rem}
+header span,.kicker{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}
+header span{margin-left:auto;color:var(--muted);text-align:right}
+h1,h2,p{margin:0}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5vw,3.65rem);max-width:900px;margin-top:38px}
+h2{font-size:1.8rem}
+.lead{margin:14px 0 26px;color:var(--muted);font-size:1.1rem;max-width:67ch}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:24px;align-items:start}
+.panel{background:white;border:1px solid var(--border);border-radius:22px;padding:clamp(18px,3vw,32px);min-width:0}
+.dark{background:var(--ink);color:white;border-color:var(--ink);position:relative;overflow-wrap:anywhere}
+.dark .kicker{color:var(--sun);margin-bottom:14px}
+.dark h2{font-size:clamp(2rem,4vw,2.75rem);margin-bottom:18px}
+.dark p+p,.dark h2+p,.dark details{margin-top:12px}
+.dark strong{color:var(--sun)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:550;font-size:.95rem;margin:12px 0}
+.row:first-child{margin-top:0}
+.money{display:flex;gap:1px;align-items:center;padding-left:10px;border:1px solid #a1a6bb;border-radius:9px;background:#fff;flex:0 0 36%;min-width:113px;max-width:155px;color:var(--muted)}
+input{border:0;background:transparent;padding:9px;width:100%;min-width:0;font:600 1rem/1.5 Inter,system-ui;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+:focus-visible,.money:focus-within{outline:3px solid #4676df;outline-offset:3px}
+.money input:focus{outline:none}
+.money:has([aria-invalid=true]){border-color:#ad2413}
+hr{border:none;border-top:1px dashed #acafbf;margin:17px 0}
+button,a{font:inherit;font-weight:700;color:inherit;text-underline-offset:.2em}
+button,summary{cursor:pointer}
+button,.cta{background:var(--sun);color:var(--ink);padding:13px 18px;border:none;border-radius:12px;display:inline-block;text-decoration:none}
+button:hover,.cta:hover{background:#ffb21f}
+button.link{background:transparent;text-decoration:underline;padding-inline:0;font-size:.9rem}
+button.wide{width:100%;margin-top:9px}
+.actions{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.small{color:var(--muted);font-size:.88rem}
+#error{color:#a02f1b;font-weight:600}
+details{margin:22px 0}
+summary{font-weight:650;padding:6px 0}
+details p{margin-top:10px}
+.app{border-top:1px solid var(--border);margin:24px 0 42px;padding-top:24px}
+.app p{max-width:75ch;margin:10px 0}
+.app a{color:#253e8b}
+ol{padding-left:1.3em;margin-bottom:0}
+li{margin-top:16px;padding-left:4px}
+li::marker{font-weight:750}
+code{background:var(--paper);font-size:1rem;padding:1px 4px}
+.ticket{background:#fff;color:var(--ink);padding:16px;margin:18px 0;border-radius:6px;font:1rem/1.5 monospace}
+.ticket p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.choice{display:flex;justify-content:space-between;background:#252d54;color:white;border:1px solid #8995bf}
+.choice:hover,.choice[aria-pressed=true]{color:var(--ink);background:var(--sun)}
+#feedback{margin-top:15px}
+[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:16px}header{padding:14px 0}h1{margin-top:24px}.lead{margin-bottom:16px}.actions button:first-child{width:100%}.actions{justify-content:center}.row{font-size:.9rem}.panel{padding:18px}.money{flex-basis:40%}}

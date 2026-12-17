@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Is a monthly transit pass worth it for your hybrid schedule? | Pocklune</title>
+<meta name="description" content="Compare a pass with individual rides. Use your own prices in US dollars for the same travel period.">
+<link rel="canonical" href="https://pocklune.app/transit-pass">
+<link rel="icon" href="/img/mark-96.png">
+<link rel="stylesheet" href="/css/envelope-tools.css">
+<script defer src="/js/transit-pass.js"></script>
+<script defer src="/js/envelope-amounts.js"></script>
+</head>
+<body>
+<header><img width="36" height="36" alt="" src="/img/mark-96.png">Pocklune<span>Transit calculator</span></header>
+<main>
+<h1>Is a monthly transit pass worth it for your hybrid schedule?</h1>
+<p class="lead">Compare a pass with individual rides. Use your own prices in US dollars for the same travel period.</p>
+
+<div class="grid" id="tool" hidden>
+<section class="panel" aria-label="Monthly travel">
+<label class="row"><span>Days commuting this month</span><span class="money"><span aria-hidden="true"></span><input id="days" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="14" aria-describedby="error"></span></label>
+<label class="row"><span>Paid rides per day</span><span class="money"><span aria-hidden="true"></span><input id="rides" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="2" aria-describedby="error"></span></label>
+<hr>
+<label class="row"><span>Cost per paid ride</span><span class="money"><span aria-hidden="true">$</span><input id="fare" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.75" aria-describedby="error"></span></label>
+<label class="row"><span>Monthly pass cost</span><span class="money"><span aria-hidden="true">$</span><input id="pass" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="82.50" aria-describedby="error"></span></label>
+<label class="row"><span>Transit budget</span><span class="money"><span aria-hidden="true">$</span><input id="budget" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="85.00" aria-describedby="error"></span></label>
+
+<p id="error" role="alert"></p>
+<div class="actions"><button id="check">Compare costs</button><button class="link" id="reset">Reset example</button></div>
+<p class="small">Your numbers stay on this page. Nothing is sent or saved.</p>
+</section>
+<section class="panel dark" aria-label="Cost comparison">
+<p class="kicker">Your transit envelope</p>
+<p id="prompt">Choose “Compare costs” to update the comparison.</p>
+<div id="result" hidden>
+<h2 id="headline" tabindex="-1"></h2>
+<p id="cost"></p>
+<p id="margin"></p>
+<hr><p id="threshold"></p>
+<button class="wide" id="sixteen">Try 16 days</button>
+</div>
+</section>
+</div>
+<noscript><div class="panel"><h2>14 or 16 days?</h2><p>At 14 days, single rides cost $77.00. That’s $5.50 less than the pass and leaves $8.00 in your $85.00 transit budget. At 15 days both cost $82.50. At 16 days the pass saves $5.50 and leaves $2.50.</p></div></noscript>
+<details><summary>How to compare the two options</summary>
+<p>Count paid rides only. This example assumes a flat fare, no fare caps and a pass that covers all these rides.</p>
+<p>Two paid rides at $2.75 each cost $5.50 a day. For an $82.50 pass, divide $82.50 by $5.50 to get 15 days. You only save with the pass if you commute more than 15 days. Check how many days your month has.</p>
+</details>
+<section class="app"><h2>Check your transit budget</h2>
+<p>In <a href="https://play.google.com/store/apps/details?id=com.pocklune.app">Pocklune for Android</a>, tap <strong>Movements</strong>, scroll to <strong>My budgets</strong> and find the amount left on your Transit card if you’ve set one up.</p>
+<p class="small">If you use that remaining balance, count only rides you haven’t recorded yet and compare them with the full cost of a new pass. This comparison runs only on the web.</p></section>
+</main>
+</body>
+</html>

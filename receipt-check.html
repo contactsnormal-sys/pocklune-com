@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Did I already enter this receipt? | Pocklune</title>
+<meta name="description" content="You find an $18.50 hardware store receipt in your coat. Your last two purchases there cost exactly the same. Which one did you already record?">
+<link rel="canonical" href="https://pocklune.app/receipt-check">
+<link rel="icon" href="/img/mark-96.png">
+<link rel="stylesheet" href="/css/envelope-tools.css">
+<script defer src="/js/receipt-check.js"></script>
+</head>
+<body>
+<header><img width="36" height="36" alt="" src="/img/mark-96.png">Pocklune<span>Receipt exercise</span></header>
+<main>
+<h1>Did I already enter this receipt?</h1>
+<p class="lead">You find an $18.50 hardware store receipt in your coat. Your last two purchases there cost exactly the same. Which one did you already record?</p>
+
+<div class="grid">
+<section class="panel dark">
+<p class="kicker">A fictional receipt</p>
+<div class="ticket"><p>HARDWARE STORE</p><hr><p><span>December 3</span><span>Paint</span><b>$18.50</b></p></div>
+<h2>Which entry matches?</h2>
+<div id="choices" hidden>
+<button class="choice wide" id="paint" aria-pressed="false"><span>Dec 3 · Paint</span><span>$18.50</span></button>
+<button class="choice wide" id="brushes" aria-pressed="false"><span>Dec 6 · Brushes</span><span>$18.50</span></button>
+<p id="feedback" role="status"></p>
+</div>
+<noscript><p>December 3, paint, $18.50. December 6, brushes, $18.50.</p><details><summary>Check your choice</summary><p>Keep the December 3 entry. Adding the receipt again would make your envelope show $18.50 more spending than actually happened.</p></details></noscript>
+</section>
+<section class="panel"><h2>Find it in Pocklune for Android</h2>
+<ol><li>Open <strong>Movements</strong>. In <strong>Search movements</strong>, type <code>paint</code> if that’s the note you used.</li>
+<li>If the receipt is from last month, choose <strong>All periods</strong>. Compare the date and amount with the receipt.</li>
+<li>No match? Clear the note and search for <code>18.50</code>. Check what each entry was for before adding anything.</li></ol>
+<hr><p class="small">This search only checks entries you’ve recorded. You compare the receipt yourself. If the details are unclear, check your records first.</p>
+</section>
+</div>
+<div class="app"><a class="cta" href="https://play.google.com/store/apps/details?id=com.pocklune.app">Find Pocklune on Google Play</a></div>
+</main>
+</body>
+</html>

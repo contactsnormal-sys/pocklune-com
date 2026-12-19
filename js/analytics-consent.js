@@ -63,11 +63,11 @@
     }
   };
 
-  const L = { en: { t: 'Site measurement and advertising', p: 'With your consent, Pocklune uses Google Analytics, Google Tag Manager and Google Ads tags to measure useful pages and the effectiveness of its campaigns. No advertising or analytics tracker is loaded before your choice. This does not concern data in the Pocklune app.', r: 'Refuse all', a: 'Accept all', s: 'Site privacy' },
-    de: { t: 'Messung und Werbung auf der Website', p: 'Mit Ihrer Zustimmung nutzt Pocklune Google Analytics, Google Tag Manager und Google-Ads-Tags, um nützliche Seiten und die Wirkung seiner Kampagnen zu messen. Vor Ihrer Wahl wird kein Werbe- oder Analyse-Tracker geladen. Die Daten der Pocklune-App sind davon nicht betroffen.', r: 'Alle ablehnen', a: 'Alle akzeptieren', s: 'Datenschutz der Website' },
-    pt: { t: 'Medição e publicidade do site', p: 'Com o seu consentimento, o Pocklune usa Google Analytics, Google Tag Manager e etiquetas do Google Ads para medir as páginas úteis e a eficácia das suas campanhas. Nenhum rastreador publicitário ou analítico é carregado antes da sua escolha. Isto não afeta os dados da app Pocklune.', r: 'Recusar tudo', a: 'Aceitar tudo', s: 'Privacidade do site' },
-    es: { t: 'Medición y publicidad del sitio', p: 'Con tu consentimiento, Pocklune usa Google Analytics, Google Tag Manager y etiquetas de Google Ads para medir las páginas útiles y la eficacia de sus campañas. No se carga ningún rastreador publicitario ni analítico antes de tu elección. Esto no afecta a los datos de la app Pocklune.', r: 'Rechazar todo', a: 'Aceptar todo', s: 'Privacidad del sitio' },
-    fr: { t: 'Mesure et publicité du site', p: 'Avec votre accord, Pocklune utilise Google Analytics, Google Tag Manager et les balises Google Ads pour mesurer les pages utiles et l’efficacité de ses campagnes. Aucun traceur publicitaire ou analytique n’est chargé avant votre choix. Cela ne concerne pas les données de l’application Pocklune.', r: 'Tout refuser', a: 'Tout accepter', s: 'Confidentialité du site' } };
+  const L = { en: { t: 'Site cookies', p: 'Analytics only with your OK. Nothing loads before you choose.', r: 'Refuse', a: 'Accept', s: 'Site privacy' },
+    de: { t: 'Website-Cookies', p: 'Analyse nur mit Ihrer Zustimmung. Vorher wird nichts geladen.', r: 'Ablehnen', a: 'Akzeptieren', s: 'Datenschutz der Website' },
+    pt: { t: 'Cookies do site', p: 'Análise só com o seu acordo. Nada é carregado antes da escolha.', r: 'Recusar', a: 'Aceitar', s: 'Privacidade do site' },
+    es: { t: 'Cookies del sitio', p: 'Analítica solo si aceptas. No se carga nada antes.', r: 'Rechazar', a: 'Aceptar', s: 'Privacidad del sitio' },
+    fr: { t: 'Cookies du site', p: 'Mesure seulement avec votre accord. Rien n’est chargé avant.', r: 'Refuser', a: 'Accepter', s: 'Confidentialité du site' } };
   const tx = L[(document.documentElement.lang || 'fr').slice(0, 2)] || L.en || L.fr;
   const closeDialog = ({ restoreFocus = true } = {}) => {
     document.querySelector('.pocklune-consent')?.remove();
@@ -84,8 +84,7 @@
     dialog.setAttribute('aria-modal', 'true');
     dialog.setAttribute('aria-labelledby', 'pocklune-consent-title');
     dialog.innerHTML = `
-      <h2 id="pocklune-consent-title">${tx.t}</h2>
-      <p>${tx.p}</p>
+      <p class="pocklune-consent-line" id="pocklune-consent-title"><strong>${tx.t}.</strong> ${tx.p}</p>
       <div class="pocklune-consent-actions">
         <button type="button" data-choice="refuse">${tx.r}</button>
         <button type="button" data-choice="accept">${tx.a}</button>
@@ -132,7 +131,9 @@
     button.className = 'pocklune-consent-settings';
     button.textContent = tx.s;
     button.addEventListener('click', showDialog);
-    document.body.append(button);
+    const slot = document.querySelector('footer .fine') || document.querySelector('footer');
+    if (slot) slot.prepend(button);
+    else document.body.append(button);
   };
 
   const addConsentedConversionTracking = () => {

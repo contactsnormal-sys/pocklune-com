@@ -279,11 +279,10 @@ html[data-platform=desktop] .pop .qr{display:flex}
 .pop .qr p{margin:0;font-size:.85rem;color:var(--ink2)}
 .pop .x{position:absolute;right:12px;top:12px}
 .scrim{position:fixed;inset:0;z-index:125;background:rgba(7,11,34,.35);opacity:0;visibility:hidden;transition:opacity .25s}.scrim.open{opacity:1;visibility:visible}
-.pocklune-consent-settings{bottom:14px;left:14px;right:auto!important}
-html[data-theme=dark] .pocklune-consent-settings{background:#111847!important;color:#f6f2e8!important;border-color:rgba(255,255,255,.3)!important}
 
 /* reveal */
 html.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+html.js .plans .plan.rv{opacity:1;transform:none}
 html.js .rv.l{transform:translateX(-40px)}html.js .rv.r{transform:translateX(40px)}html.js .rv.z{transform:scale(.92)}
 html.js .rv.in{opacity:1;transform:none}
 
@@ -304,9 +303,9 @@ html.js .rv.in{opacity:1;transform:none}
   .demo-stage{order:-1}
   .top .btn.sm{display:none}
   html:not([data-platform=desktop]) .sticky{display:flex}
-  .pocklune-consent-settings{bottom:78px!important}
-  .plan.hi{order:-1}
+  html.js .plans .plan{opacity:1;transform:none}
 }
+body:has(.plans) .sticky,body:has(.plans) .float{display:none!important}
 @media(min-width:961px){.sticky{display:none!important}}
 html:not([data-platform=desktop]) .float{display:none}
 @media(max-width:520px){body{font-size:16px}.wrap{width:calc(100% - 32px)}.fgrid{grid-template-columns:1fr}.grid4{grid-template-columns:1fr}.stores .store{flex:1 1 100%;justify-content:center}.hero-cta .cta-row{width:100%}.chip{font-size:.78rem;padding:8px 11px}.tools .ibtn.lang{display:none}}
